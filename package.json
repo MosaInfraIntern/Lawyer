@@ -1,0 +1,7 @@
+{
+  "name": "lawyer-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lawyer portfolio header and hero section",
+  "scripts": { "dev": "node server.cjs", "start": "node server.cjs" }
+}
