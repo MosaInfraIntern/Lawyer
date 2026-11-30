@@ -6,7 +6,28 @@
       const backButton = consultationForm.querySelector('.form-back');
       const nextButton = consultationForm.querySelector('.consultation-submit');
       const formStatus = consultationForm.querySelector('.form-status');
+      const practiceArea = consultationForm.querySelector('#practice-area');
+      const otherPracticeField = consultationForm.querySelector('.other-practice-field');
+      const otherPracticeInput = otherPracticeField.querySelector('input');
+      const updateOtherPractice = () => {
+        const otherSelected = practiceArea.value === 'other';
+        otherPracticeField.hidden = !otherSelected;
+        otherPracticeInput.disabled = !otherSelected;
+        otherPracticeInput.required = otherSelected;
+      };
+      practiceArea.addEventListener('change', updateOtherPractice);
+      updateOtherPractice();
+      const mobileForm = window.matchMedia('(max-width: 720px)');
+      const stageTitle = document.createElement('h3');
+      stageTitle.className = 'form-stage-title';
+      stageTitle.tabIndex = -1;
+      consultationForm.querySelector('.form-progress').before(stageTitle);
+      const updateStageTitle = (index) => {
+        const legend = stages[index].querySelector('legend');
+        stageTitle.replaceChildren(...[...legend.childNodes].map(node => node.cloneNode(true)));
+      };
       let currentStage = 0;
+      updateStageTitle(currentStage);
       const showStage = (index) => {
         currentStage = index;
         stages.forEach((stage, stageIndex) => {
@@ -19,9 +40,11 @@
           step.classList.toggle('is-complete', stepIndex < index);
         });
         backButton.hidden = index === 0;
-        nextButton.textContent = index === stages.length - 1 ? 'Request Free Consultation' : 'Next';
+        nextButton.textContent = index === stages.length - 1 ? 'Free Consultation' : 'Next';
         formStatus.hidden = true;
-        stages[index].querySelector('legend').focus({ preventScroll: true });
+        updateStageTitle(index);
+        (mobileForm.matches ? stageTitle : stages[index].querySelector('legend')).focus({ preventScroll: true });
+        if (dialog.open && mobileForm.matches) dialogContent.scrollTop = 0;
       };
       backButton.addEventListener('click', () => showStage(currentStage - 1));
       consultationForm.addEventListener('submit', (event) => {
@@ -44,13 +67,15 @@
   let returnFocus;
 
   const updateContactTab = () => {
+    if (!contactTab) return;
     const y = window.innerHeight / 2;
     const sections = [...document.querySelectorAll('main > section, .services-page, .service-detail, .site-footer')];
     const current = sections.filter(section => {
       const bounds = section.getBoundingClientRect();
       return bounds.top <= y && bounds.bottom > y;
     }).pop();
-    contactTab.hidden = !current || current.id === 'consultation' || dialog.open;
+    const inlineContactVisible = current?.id === 'services' && window.matchMedia('(max-width: 720px)').matches;
+    contactTab.hidden = !current || current.id === 'consultation' || inlineContactVisible || dialog.open;
     contactTab.dataset.theme = current?.dataset.contactTheme || 'red';
   };
   let scheduled = false;
@@ -59,12 +84,14 @@
     scheduled = true;
     requestAnimationFrame(() => { scheduled = false; updateContactTab(); });
   };
-  window.addEventListener('scroll', scheduleUpdate, { passive: true });
-  window.addEventListener('resize', scheduleUpdate);
-  window.addEventListener('pageshow', scheduleUpdate);
+  if (contactTab) {
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate);
+    window.addEventListener('pageshow', scheduleUpdate);
+  }
 
-  contactTab.addEventListener('click', () => {
-    returnFocus = document.activeElement;
+  const openContactDialog = (event) => {
+    returnFocus = event.currentTarget;
     if (inlineForm) {
       placeholder.style.minHeight = consultationForm.getBoundingClientRect().height + 'px';
       consultationForm.before(placeholder);
@@ -73,6 +100,9 @@
     dialog.showModal();
     document.body.classList.add('contact-modal-open');
     updateContactTab();
+  };
+  document.querySelectorAll('button[aria-haspopup="dialog"][aria-controls="contact-dialog"]').forEach(button => {
+    button.addEventListener('click', openContactDialog);
   });
   closeButton.addEventListener('click', () => dialog.close());
   dialog.addEventListener('keydown', event => {

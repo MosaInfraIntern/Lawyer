@@ -3,58 +3,116 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <meta name="theme-color" content="#c92a2a">
-    <meta name="description" content="Explore our legal services in criminal defence, family law, civil litigation, and commercial law.">
-    <title>All Services | Lawyer</title>
+    <meta name="description" content="Explore Thabo Mokoena’s legal services in criminal defence, family law, civil litigation, and commercial law.">
+    <title>Legal Services | Thabo Mokoena, Attorney at Law</title>
+    <script>
+      document.documentElement.classList.add('is-loading');
+      window.pageLoaderFallback = setTimeout(() => {
+        document.documentElement.classList.remove('is-loading');
+        document.documentElement.classList.add('is-loaded');
+        setTimeout(() => document.querySelector('.page-loader')?.remove(), 450);
+      }, 20000);
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/services.css">
   </head>
   <body>
+    <div class="page-loader" role="status" aria-live="polite" aria-label="Loading page">
+      <svg class="page-loader-mark" viewBox="0 0 48 70" fill="currentColor" aria-hidden="true" focusable="false">
+        <path class="page-loader-bar page-loader-bar--horizontal" d="M7 0h34v5H7z"/>
+        <path class="page-loader-bar page-loader-bar--horizontal" style="--bar-delay: 100ms" d="M0 9h48v5H0z"/>
+        <path class="page-loader-bar" style="--bar-delay: 180ms" d="M7 18h5v46l-5 5z"/>
+        <path class="page-loader-bar" style="--bar-delay: 260ms" d="M17 18h5v34l-5 5z"/>
+        <path class="page-loader-bar" style="--bar-delay: 340ms" d="M27 18h5v27l-5 3z"/>
+        <path class="page-loader-bar" style="--bar-delay: 420ms" d="M37 18h5v20l-5 3z"/>
+      </svg>
+    </div>
     <a class="skip-link" href="#all-services">Skip to content</a>
-    <header class="site-header">
-      <a class="brand" href="/" aria-label="Lawyer home">Lawyer<span class="brand-dot">.</span></a>
-      <nav class="navigation" aria-label="Main navigation">
+    <header class="site-header services-header overlay-header" data-header-section=".services-body">
+      <a class="brand" href="/" aria-label="Thabo Mokoena, Attorney at Law — home"><svg class="brand-mark" viewBox="0 0 48 64" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7 0h34v5H7zM0 9h48v5H0zM7 18h5v46l-5 5zM17 18h5v34l-5 5zM27 18h5v27l-5 3zM37 18h5v20l-5 3z" transform="scale(1 .92)"/></svg><span class="brand-wordmark"><span class="brand-name">Thabo Mokoena</span><span class="brand-title">Attorney at Law</span></span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Open navigation menu" hidden>
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="navigation" id="main-navigation" aria-label="Main navigation">
         <a class="nav-link" href="/">Home</a>
         <a class="nav-link active" href="services.html" aria-current="page">Services</a>
+        <a class="nav-link" href="profile.html">Profile</a>
       </nav>
     </header>
     <main class="services-page" data-contact-theme="red" id="all-services">
-      <div class="services-intro">
-        <a class="back-link" href="/#services">Back to Home</a>
-        <h1>All Services</h1>
-        <p>Explore our practice areas and the matters we can help you navigate.</p>
-        <nav class="services-index" aria-label="Practice areas">
-          <a href="#criminal-defence">Criminal Defence</a>
-          <a href="#family-law">Family Law</a>
-          <a href="#civil-litigation">Civil Litigation</a>
-          <a href="#commercial-law">Commercial Law</a>
-        </nav>
-      </div>
-      <div class="service-details">
-        <section class="service-detail" id="criminal-defence" data-contact-theme="ink" aria-labelledby="criminal-title">
-          <span class="service-detail-number" aria-hidden="true">01</span>
-          <div><h2 id="criminal-title">Criminal Defence</h2><p>Representation in criminal matters, with a focus on fair process and the protection of your rights. Understand the process, consider your options, and approach each stage with clear guidance.</p><ul><li>Criminal proceedings</li><li>Protection of accused persons’ rights</li><li>Preparation and representation</li></ul></div>
-        </section>
-        <section class="service-detail" id="family-law" data-contact-theme="red" aria-labelledby="family-title">
-          <span class="service-detail-number" aria-hidden="true">02</span>
-          <div><h2 id="family-title">Family Law</h2><p>Thoughtful guidance through sensitive family matters, with attention to your circumstances and the interests of those involved.</p><ul><li>Divorce and related disputes</li><li>Parenting arrangements</li><li>Maintenance matters</li></ul></div>
-        </section>
-        <section class="service-detail" id="civil-litigation" data-contact-theme="ink" aria-labelledby="civil-title">
-          <span class="service-detail-number" aria-hidden="true">03</span>
-          <div><h2 id="civil-title">Civil Litigation</h2><p>A considered approach to resolving disputes, pursuing claims, and protecting your interests. Each matter begins with understanding the issues and the available routes to resolution.</p><ul><li>Civil claims and disputes</li><li>Negotiation and settlement</li><li>Court representation</li></ul></div>
-        </section>
-        <section class="service-detail" id="commercial-law" data-contact-theme="red" aria-labelledby="commercial-title">
-          <span class="service-detail-number" aria-hidden="true">04</span>
-          <div><h2 id="commercial-title">Commercial Law</h2><p>Practical support for the agreements and disputes that affect your business, with a focus on clear terms and protecting your commercial interests.</p><ul><li>Contracts and agreements</li><li>Contract review</li><li>Commercial disputes</li></ul></div>
+      <section class="services-intro" data-contact-theme="cream" aria-labelledby="services-title">
+        <video class="services-background-video" src="media/services/legal-consultation-background.mp4" muted loop playsinline preload="none" aria-hidden="true" disablepictureinpicture></video>
+        <div class="services-intro-content">
+          <h1 id="services-title">Legal Services</h1>
+          <p>Find out how I can help with criminal defence, family matters, civil disputes, and commercial law.</p>
+          <button class="button button-primary services-contact" type="button" aria-haspopup="dialog" aria-controls="contact-dialog">Contact Thabo</button>
+        </div>
+      </section>
+      <div class="services-body">
+        <div class="services-layout">
+          <nav class="services-index" aria-labelledby="practice-areas-title">
+            <h2 id="practice-areas-title">Practice Areas</h2>
+            <ul>
+              <li><a href="#criminal-defence">Criminal Defence</a></li>
+              <li><a href="#family-law">Family Law</a></li>
+              <li><a href="#civil-litigation">Civil Litigation</a></li>
+              <li><a href="#commercial-law">Commercial Law</a></li>
+            </ul>
+          </nav>
+          <div class="service-details">
+            <section class="service-detail" id="criminal-defence" data-contact-theme="ink" aria-labelledby="criminal-title" tabindex="-1">
+              <h3 id="criminal-title">Criminal Defence</h3>
+              <p>If you’re facing a criminal charge or preparing for a court appearance, it helps to know what to expect and what decisions are ahead.</p>
+              <p>I explain the process and your rights, help you prepare for proceedings, and represent you in court.</p>
+            </section>
+            <section class="service-detail" id="family-law" data-contact-theme="red" aria-labelledby="family-title" tabindex="-1">
+              <h3 id="family-title">Family Law</h3>
+              <p>Divorce, parenting arrangements, and maintenance disputes can leave you with difficult decisions about your family’s future.</p>
+              <p>I help you understand your options, prepare for discussions or proceedings, and work towards arrangements that take your family’s circumstances into account.</p>
+            </section>
+            <section class="service-detail" id="civil-litigation" data-contact-theme="ink" aria-labelledby="civil-title" tabindex="-1">
+              <h3 id="civil-title">Civil Litigation</h3>
+              <p>You may need to pursue a civil claim, respond to one, or resolve a dispute that has reached a standstill.</p>
+              <p>I review the facts with you, explain the available routes to resolution, and help you negotiate a settlement or represent you if the matter goes to court.</p>
+            </section>
+            <section class="service-detail" id="commercial-law" data-contact-theme="red" aria-labelledby="commercial-title" tabindex="-1">
+              <h3 id="commercial-title">Commercial Law</h3>
+              <p>When you’re preparing a business agreement, reviewing a contract, or dealing with a commercial dispute, clear terms help you make informed decisions.</p>
+              <p>I draft and review agreements, explain the obligations and risks, and help you respond when a business relationship breaks down.</p>
+            </section>
+          </div>
+        </div>
+        <section class="services-process" id="how-it-works" data-contact-theme="red" aria-labelledby="services-process-title">
+          <div class="services-process-content">
+            <h2 id="services-process-title">How it works</h2>
+            <ol class="services-process-steps">
+              <li>
+                <h3>Request a consultation</h3>
+                <p>Tell me briefly what brought you here and how to reach you. If you’re unsure which practice area fits, you can say so on the form.</p>
+              </li>
+              <li>
+                <h3>Talk through your options</h3>
+                <p>We’ll discuss what happened, what you want to achieve, and any deadlines. I’ll explain your options and what each could involve.</p>
+              </li>
+              <li>
+                <h3>Agree on next steps</h3>
+                <p>If you decide to work with me, we’ll agree on what I’ll handle, what I need from you, and the fees before work begins.</p>
+              </li>
+            </ol>
+            <button class="button button-primary services-contact" type="button" aria-haspopup="dialog" aria-controls="contact-dialog">Contact Thabo</button>
+          </div>
         </section>
       </div>
     </main>
     <footer class="site-footer" data-contact-theme="cream">
       <div class="footer-main">
         <div class="footer-identity">
-          <a class="brand footer-brand" href="/#home" aria-label="Lawyer home">Lawyer<span class="brand-dot">.</span></a>
+          <a class="brand footer-brand" href="/#home" aria-label="Thabo Mokoena, Attorney at Law — home"><svg class="brand-mark" viewBox="0 0 48 64" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7 0h34v5H7zM0 9h48v5H0zM7 18h5v46l-5 5zM17 18h5v34l-5 5zM27 18h5v27l-5 3zM37 18h5v20l-5 3z" transform="scale(1 .92)"/></svg><span class="brand-wordmark"><span class="brand-name">Thabo Mokoena</span><span class="brand-title">Attorney at Law</span></span></a>
           <p class="footer-name">Thabo Mokoena <span>Attorney at Law</span></p>
           <p class="footer-description">Protecting your rights.<br>Standing for justice.</p>
         </div>
@@ -62,8 +120,8 @@
           <h2>Explore</h2>
           <ul>
             <li><a href="/#home">Home</a></li>
-            <li><a href="/#about">Meet Thabo</a></li>
-            <li><a href="services.html">All Services</a></li>
+            <li><a href="profile.html">Meet Thabo</a></li>
+            <li><a href="services.html" aria-current="page">Legal Services</a></li>
             <li><a href="/#consultation">Contact</a></li>
           </ul>
         </nav>
@@ -79,27 +137,29 @@
         <div class="footer-contact">
           <h2>Let’s talk.</h2>
           <p>Your next step begins with a conversation.</p>
-          <a class="footer-consultation" href="/#consultation">Book a Free Consultation <span aria-hidden="true">↗</span></a>
+          <button class="footer-consultation" type="button" aria-haspopup="dialog" aria-controls="contact-dialog">Book a Free Consultation <span aria-hidden="true">↗</span></button>
         </div>
       </div>
       <div class="footer-bottom">
         <p>© 2026 Thabo Mokoena. All rights reserved.</p>
-        <a href="#all-services">Back to top <span aria-hidden="true">↑</span></a>
       </div>
+      <p class="footer-credit">
+        <span>developed by</span>
+        <a class="footer-credit-company" href="https://digitalmtechnologies.co.za/" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M0 0h24v24H0z" fill="none"/><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M13.75 2.75h-6.5a2.5 2.5 0 0 0-2.5 2.5v13.5a2.5 2.5 0 0 0 2.5 2.5h9.5a2.5 2.5 0 0 0 2.5-2.5V8.25Z"/><path d="M13.75 2.75v3.5a2 2 0 0 0 2 2h3.5m-11 3.5h5m-5 5.75c.75-2 1.75-3.25 2.5-2.5s-.5 2.5.5 2.5s1.25-1.5 2-1.5s.5 1 1.5 1H16"/></g></svg>DigitalM Technologies PTY(LTD)</a>
+      </p>
     </footer>
-    <button class="contact-tab" type="button" aria-haspopup="dialog" aria-controls="contact-dialog" hidden>Contact us</button>
     <dialog class="contact-dialog" id="contact-dialog" aria-label="Request a Free Consultation">
       <button class="contact-dialog-close" type="button" aria-label="Close consultation form" autofocus>×</button>
       <div class="contact-dialog-content">
         <form class="consultation-form" aria-label="Free consultation request" novalidate>
           <h3>Request a Free Consultation</h3>
           <ol class="form-progress" aria-label="Consultation steps">
-            <li aria-current="step">Contact details</li>
-            <li>Practice area</li>
-            <li>Your message</li>
+            <li aria-current="step"><span class="form-copy-desktop">Contact details</span><span class="form-copy-mobile">Contact</span></li>
+            <li><span class="form-copy-desktop">Practice area</span><span class="form-copy-mobile">Topic</span></li>
+            <li><span class="form-copy-desktop">Your message</span><span class="form-copy-mobile">Message</span></li>
           </ol>
           <fieldset class="form-stage">
-            <legend tabindex="-1">Your contact details</legend>
+            <legend tabindex="-1"><span class="form-copy-desktop">Your contact details</span><span class="form-copy-mobile">How can I reach you?</span></legend>
           <div class="form-grid">
             <div class="form-field form-field-wide">
               <label for="full-name">Full name <span aria-hidden="true">*</span></label>
@@ -116,9 +176,9 @@
           </div>
           </fieldset>
           <fieldset class="form-stage" hidden disabled>
-            <legend tabindex="-1">How can we help?</legend>
+            <legend tabindex="-1"><span class="form-copy-desktop">How can I help?</span><span class="form-copy-mobile">What would you like to discuss?</span></legend>
             <div class="form-field form-field-wide">
-              <label for="practice-area">How can we help? <span aria-hidden="true">*</span></label>
+              <label for="practice-area"><span class="form-copy-desktop">How can I help?</span><span class="form-copy-mobile">Practice area</span> <span aria-hidden="true">*</span></label>
               <select id="practice-area" name="practiceArea" required>
                 <option value="" disabled selected>Select a practice area</option>
                 <option value="criminal-defence">Criminal Defence</option>
@@ -128,12 +188,16 @@
                 <option value="other">Other / I’m not sure</option>
               </select>
             </div>
+            <div class="form-field form-field-wide other-practice-field" hidden>
+              <label for="other-practice-area">What area would you like to discuss? <span aria-hidden="true">*</span></label>
+              <input id="other-practice-area" name="otherPracticeArea" type="text" placeholder="Describe the area or issue you need help with" maxlength="200" disabled>
+            </div>
           </fieldset>
           <fieldset class="form-stage" hidden disabled>
-            <legend tabindex="-1">Tell us a little about your situation</legend>
+            <legend tabindex="-1"><span class="form-copy-desktop">Tell me a little about your situation</span><span class="form-copy-mobile">Tell me about your concern</span></legend>
             <div class="form-field form-field-wide">
-              <label for="message">Tell us briefly about your matter <span aria-hidden="true">*</span></label>
-              <textarea id="message" name="message" rows="4" placeholder="What would you like to discuss?" required maxlength="3000"></textarea>
+              <label for="message"><span class="form-copy-desktop">Tell me briefly about your matter</span><span class="form-copy-mobile">Your message</span> <span aria-hidden="true">*</span></label>
+              <textarea id="message" name="message" rows="4" placeholder="Briefly describe your concern and the help you need." required maxlength="3000"></textarea>
             </div>
           </fieldset>
           <div class="form-navigation">
@@ -144,6 +208,9 @@
         </form>
       </div>
     </dialog>
-    <script src="contact.js" defer></script>
+    <script src="js/header.js" defer></script>
+    <script src="js/contact.js" defer></script>
+    <script src="js/services.js" defer></script>
+    <script src="js/profile.js" defer></script>
   </body>
 </html>

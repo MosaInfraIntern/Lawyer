@@ -3,36 +3,73 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <meta name="theme-color" content="#c92a2a">
-    <meta name="description" content="Principled legal representation, committed to protecting your rights with integrity and purpose.">
-    <title>Lawyer | Protecting Your Rights</title>
+    <meta name="description" content="Thabo Mokoena, Attorney at Law. Legal guidance and representation in criminal defence, family law, civil litigation and commercial law.">
+    <title>Thabo Mokoena | Attorney at Law</title>
+    <script>
+      document.documentElement.classList.add('is-loading');
+      window.pageLoaderFallback = setTimeout(() => {
+        document.documentElement.classList.remove('is-loading');
+        document.documentElement.classList.add('is-loaded');
+        setTimeout(() => document.querySelector('.page-loader')?.remove(), 450);
+      }, 20000);
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="css/styles.css">
   </head>
   <body>
+    <div class="page-loader" role="status" aria-live="polite" aria-label="Loading page">
+      <svg class="page-loader-mark" viewBox="0 0 48 70" fill="currentColor" aria-hidden="true" focusable="false">
+        <path class="page-loader-bar page-loader-bar--horizontal" d="M7 0h34v5H7z"/>
+        <path class="page-loader-bar page-loader-bar--horizontal" style="--bar-delay: 100ms" d="M0 9h48v5H0z"/>
+        <path class="page-loader-bar" style="--bar-delay: 180ms" d="M7 18h5v46l-5 5z"/>
+        <path class="page-loader-bar" style="--bar-delay: 260ms" d="M17 18h5v34l-5 5z"/>
+        <path class="page-loader-bar" style="--bar-delay: 340ms" d="M27 18h5v27l-5 3z"/>
+        <path class="page-loader-bar" style="--bar-delay: 420ms" d="M37 18h5v20l-5 3z"/>
+      </svg>
+    </div>
     <a class="skip-link" href="#home">Skip to content</a>
-    <header class="site-header">
-      <a class="brand" href="#home" aria-label="Lawyer home">Lawyer<span class="brand-dot">.</span></a>
-      <nav class="navigation" aria-label="Main navigation">
+    <header class="site-header home-header">
+      <a class="brand" href="#home" aria-label="Thabo Mokoena, Attorney at Law — home"><svg class="brand-mark" viewBox="0 0 48 64" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7 0h34v5H7zM0 9h48v5H0zM7 18h5v46l-5 5zM17 18h5v34l-5 5zM27 18h5v27l-5 3zM37 18h5v20l-5 3z" transform="scale(1 .92)"/></svg><span class="brand-wordmark"><span class="brand-name">Thabo Mokoena</span><span class="brand-title">Attorney at Law</span></span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Open navigation menu" hidden>
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="navigation" id="main-navigation" aria-label="Main navigation">
         <a class="nav-link active" href="#home" aria-current="page">Home</a>
-        <a class="nav-link nav-services" href="#services">Services</a>
+        <a class="nav-link" href="services.html">Services</a>
+        <a class="nav-link" href="profile.html">Profile</a>
       </nav>
     </header>
 
     <main>
       <section class="hero" id="home" data-contact-theme="cream" aria-labelledby="hero-title">
         <div class="hero-content">
-          <h1 id="hero-title">Protecting Your Rights.<br>Standing for Justice.</h1>
+          <div class="hero-heading">
+            <h1 id="hero-title">Protecting Your Rights.<br>Standing for Justice.</h1>
+          </div>
           <p class="hero-description">Driven by a firm belief in justice, I’m committed to protecting your rights and representing you with integrity and purpose.</p>
-          <div class="hero-actions" aria-label="Upcoming services">
-            <a class="button button-primary" href="#consultation">Book a Free Consultation <span aria-hidden="true">↗</span></a>
-            <a class="button button-secondary" href="#services">View Practice Areas <span aria-hidden="true">→</span></a>
+          <div class="hero-actions" aria-label="Consultation and practice areas">
+            <a class="button button-primary" href="#consultation"><span class="hero-label-desktop">Book a Free Consultation</span><span class="hero-label-mobile">Free Consultation</span><span class="hero-action-arrow" aria-hidden="true">↗</span></a>
+            <a class="button button-secondary" href="#services"><span class="hero-label-desktop">View Practice Areas</span><span class="hero-label-mobile">Practice Areas</span><span class="hero-action-arrow" aria-hidden="true">→</span></a>
+          </div>
+          <div class="hero-award">
+            <svg class="hero-award-icon" viewBox="0 0 48 56" fill="none" aria-hidden="true">
+              <path d="m14 34-4 19 14-7 14 7-4-19" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              <circle cx="24" cy="21" r="18" stroke="currentColor" stroke-width="2"/>
+              <path d="m24 10 3.2 6.5 7.2 1-5.2 5.1 1.2 7.2-6.4-3.4-6.4 3.4 1.2-7.2-5.2-5.1 7.2-1z" fill="currentColor"/>
+            </svg>
+            <div>
+              <!-- Illustrative award and year for this mockup. -->
+              <p class="hero-award-title">Lawyer of the Year</p>
+              <p class="hero-award-year">2023</p>
+            </div>
           </div>
         </div>
         <figure class="hero-portrait">
-          <img src="media/homepage/Executive%20Portait.png" alt="Lawyer wearing a dark suit and red tie" width="1672" height="941" fetchpriority="high">
+          <img src="media/homepage/Executive%20Portait.png" alt="Thabo Mokoena, attorney, wearing a dark suit and red tie" width="1672" height="941" fetchpriority="high">
         </figure>
       </section>
       <section class="about-section" id="about" data-contact-theme="red" aria-labelledby="about-title">
@@ -47,17 +84,17 @@
             <div class="statistic"><dt>Years of Experience</dt><dd><span class="stat-total">10+</span><span class="stat-count" data-count="10" data-suffix="+" aria-hidden="true">0+</span></dd></div>
             <div class="statistic"><dt>Matters Handled</dt><dd><span class="stat-total">250+</span><span class="stat-count" data-count="250" data-suffix="+" aria-hidden="true">0+</span></dd></div>
             <div class="statistic"><dt>Clients Represented</dt><dd><span class="stat-total">180+</span><span class="stat-count" data-count="180" data-suffix="+" aria-hidden="true">0+</span></dd></div>
-            <div class="statistic"><dt>Practice Areas</dt><dd><span class="stat-total">5</span><span class="stat-count" data-count="5" aria-hidden="true">0</span></dd></div>
+            <div class="statistic"><dt>Practice Areas</dt><dd><span class="stat-total">4</span><span class="stat-count" data-count="4" aria-hidden="true">0</span></dd></div>
           </dl>
           <div class="about-actions">
             <a class="button about-primary" href="#services">View Practice Areas</a>
-            <button class="button about-secondary" type="button" disabled title="Full profile coming soon">Read Full Profile</button>
+            <a class="button about-secondary" href="profile.html">Read Full Profile</a>
           </div>
         </div>
       </section>
       <section class="practice-section" id="services" data-contact-theme="cream" aria-labelledby="practice-title">
         <div class="practice-heading">
-          <h2 id="practice-title">Our Practice Areas</h2>
+          <h2 id="practice-title">Practice Areas</h2>
           <p>Clear guidance. Principled representation. Your rights at the centre of every matter.</p>
         </div>
         <div class="practice-grid">
@@ -82,27 +119,24 @@
             <p>Practical support with contracts, business agreements, and commercial disputes.</p>
           </article>
         </div>
-        <div class="practice-actions"><a class="button about-primary" href="services.html">View All Services</a></div>
+        <div class="practice-actions">
+          <a class="button about-primary" href="services.html">View All Services</a>
+          <button class="button practice-contact" type="button" aria-haspopup="dialog" aria-controls="contact-dialog">Contact Thabo</button>
+        </div>
       </section>
       <section class="consultation-section" id="consultation" aria-labelledby="consultation-title">
         <div class="consultation-intro">
-          <h2 id="consultation-title">Let’s talk about<br><span>your next step.</span></h2>
-          <p>Start with a free consultation. Tell us a little about your situation and how we can reach you.</p>
-          <blockquote class="consultation-quote">
-            <span class="consultation-quote-mark" aria-hidden="true">“</span>
-            <p>Every step towards clarity begins with being heard.</p>
-            <span class="consultation-quote-mark consultation-quote-mark-close" aria-hidden="true">”</span>
-          </blockquote>
+          <h2 id="consultation-title">Request a<br><span>Free Consultation</span></h2>
+          <p>Start with a free consultation. Tell me a little about your situation and how I can reach you.</p>
         </div>
         <form class="consultation-form" aria-label="Free consultation request" novalidate>
-          <h3>Request a Free Consultation</h3>
           <ol class="form-progress" aria-label="Consultation steps">
-            <li aria-current="step">Contact details</li>
-            <li>Practice area</li>
-            <li>Your message</li>
+            <li aria-current="step"><span class="form-copy-desktop">Contact details</span><span class="form-copy-mobile">Contact</span></li>
+            <li><span class="form-copy-desktop">Practice area</span><span class="form-copy-mobile">Topic</span></li>
+            <li><span class="form-copy-desktop">Your message</span><span class="form-copy-mobile">Message</span></li>
           </ol>
           <fieldset class="form-stage">
-            <legend tabindex="-1">Your contact details</legend>
+            <legend tabindex="-1"><span class="form-copy-desktop">Your contact details</span><span class="form-copy-mobile">How can I reach you?</span></legend>
           <div class="form-grid">
             <div class="form-field form-field-wide">
               <label for="full-name">Full name <span aria-hidden="true">*</span></label>
@@ -119,9 +153,9 @@
           </div>
           </fieldset>
           <fieldset class="form-stage" hidden disabled>
-            <legend tabindex="-1">How can we help?</legend>
+            <legend tabindex="-1"><span class="form-copy-desktop">How can I help?</span><span class="form-copy-mobile">What would you like to discuss?</span></legend>
             <div class="form-field form-field-wide">
-              <label for="practice-area">How can we help? <span aria-hidden="true">*</span></label>
+              <label for="practice-area"><span class="form-copy-desktop">How can I help?</span><span class="form-copy-mobile">Practice area</span> <span aria-hidden="true">*</span></label>
               <select id="practice-area" name="practiceArea" required>
                 <option value="" disabled selected>Select a practice area</option>
                 <option value="criminal-defence">Criminal Defence</option>
@@ -131,12 +165,16 @@
                 <option value="other">Other / I’m not sure</option>
               </select>
             </div>
+            <div class="form-field form-field-wide other-practice-field" hidden>
+              <label for="other-practice-area">What area would you like to discuss? <span aria-hidden="true">*</span></label>
+              <input id="other-practice-area" name="otherPracticeArea" type="text" placeholder="Describe the area or issue you need help with" maxlength="200" disabled>
+            </div>
           </fieldset>
           <fieldset class="form-stage" hidden disabled>
-            <legend tabindex="-1">Tell us a little about your situation</legend>
+            <legend tabindex="-1"><span class="form-copy-desktop">Tell me a little about your situation</span><span class="form-copy-mobile">Tell me about your concern</span></legend>
             <div class="form-field form-field-wide">
-              <label for="message">Tell us briefly about your matter <span aria-hidden="true">*</span></label>
-              <textarea id="message" name="message" rows="4" placeholder="What would you like to discuss?" required maxlength="3000"></textarea>
+              <label for="message"><span class="form-copy-desktop">Tell me briefly about your matter</span><span class="form-copy-mobile">Your message</span> <span aria-hidden="true">*</span></label>
+              <textarea id="message" name="message" rows="4" placeholder="Briefly describe your concern and the help you need." required maxlength="3000"></textarea>
             </div>
           </fieldset>
           <div class="form-navigation">
@@ -150,7 +188,7 @@
     <footer class="site-footer" data-contact-theme="cream">
       <div class="footer-main">
         <div class="footer-identity">
-          <a class="brand footer-brand" href="/#home" aria-label="Lawyer home">Lawyer<span class="brand-dot">.</span></a>
+          <a class="brand footer-brand" href="/#home" aria-label="Thabo Mokoena, Attorney at Law — home"><svg class="brand-mark" viewBox="0 0 48 64" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7 0h34v5H7zM0 9h48v5H0zM7 18h5v46l-5 5zM17 18h5v34l-5 5zM27 18h5v27l-5 3zM37 18h5v20l-5 3z" transform="scale(1 .92)"/></svg><span class="brand-wordmark"><span class="brand-name">Thabo Mokoena</span><span class="brand-title">Attorney at Law</span></span></a>
           <p class="footer-name">Thabo Mokoena <span>Attorney at Law</span></p>
           <p class="footer-description">Protecting your rights.<br>Standing for justice.</p>
         </div>
@@ -158,7 +196,7 @@
           <h2>Explore</h2>
           <ul>
             <li><a href="/#home">Home</a></li>
-            <li><a href="/#about">Meet Thabo</a></li>
+            <li><a href="profile.html">Meet Thabo</a></li>
             <li><a href="services.html">All Services</a></li>
             <li><a href="/#consultation">Contact</a></li>
           </ul>
@@ -180,37 +218,19 @@
       </div>
       <div class="footer-bottom">
         <p>© 2026 Thabo Mokoena. All rights reserved.</p>
-        <a href="/#home">Back to top <span aria-hidden="true">↑</span></a>
       </div>
+      <p class="footer-credit">
+        <span>developed by</span>
+        <a class="footer-credit-company" href="https://digitalmtechnologies.co.za/" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M0 0h24v24H0z" fill="none"/><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M13.75 2.75h-6.5a2.5 2.5 0 0 0-2.5 2.5v13.5a2.5 2.5 0 0 0 2.5 2.5h9.5a2.5 2.5 0 0 0 2.5-2.5V8.25Z"/><path d="M13.75 2.75v3.5a2 2 0 0 0 2 2h3.5m-11 3.5h5m-5 5.75c.75-2 1.75-3.25 2.5-2.5s-.5 2.5.5 2.5s1.25-1.5 2-1.5s.5 1 1.5 1H16"/></g></svg>DigitalM Technologies PTY(LTD)</a>
+      </p>
     </footer>
-    <button class="contact-tab" type="button" aria-haspopup="dialog" aria-controls="contact-dialog" hidden>Contact us</button>
+    <button class="contact-tab" type="button" aria-haspopup="dialog" aria-controls="contact-dialog" hidden>Contact Thabo</button>
     <dialog class="contact-dialog" id="contact-dialog" aria-label="Request a Free Consultation">
       <button class="contact-dialog-close" type="button" aria-label="Close consultation form" autofocus>×</button>
       <div class="contact-dialog-content"></div>
     </dialog>
-    <script src="contact.js" defer></script>
-    <script>
-      const statistics = document.querySelector('.statistics');
-      const counters = statistics.querySelectorAll('[data-count]');
-      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-      if (!reducedMotion.matches && 'IntersectionObserver' in window) {
-        const observer = new IntersectionObserver((entries) => {
-          if (!entries.some(entry => entry.isIntersecting)) return;
-          observer.disconnect();
-          statistics.classList.add('is-counting');
-          const start = performance.now();
-          const animate = (time) => {
-            const progress = Math.min((time - start) / 1500, 1);
-            const eased = 1 - Math.pow(1 - progress, 3);
-            counters.forEach(counter => {
-              counter.textContent = Math.round(Number(counter.dataset.count) * eased) + (counter.dataset.suffix || '');
-            });
-            if (progress < 1) requestAnimationFrame(animate);
-          };
-          requestAnimationFrame(animate);
-        }, { threshold: 0.4 });
-        observer.observe(statistics);
-      }
-    </script>
+    <script src="js/header.js" defer></script>
+    <script src="js/contact.js" defer></script>
+    <script src="js/home.js" defer></script>
   </body>
 </html>
